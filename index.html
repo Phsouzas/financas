@@ -55,6 +55,9 @@ nav button svg{opacity:.9;transition:opacity .16s}nav button.hide svg{opacity:0}
 @keyframes sll{from{opacity:0;transform:translateX(36px)}}@keyframes slr{from{opacity:0;transform:translateX(-36px)}}
 .sw.al1>.tx{box-shadow:inset 3px 0 0 var(--r)}.sw.al2>.tx{box-shadow:inset 3px 0 0 #d6a21f}
 .sec button.ch{padding:6px 12px}
+.eye{background:var(--c);color:var(--t);border:0;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.sub2{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#cfe3d4;margin:-6px 0 14px}.sub2 b{color:#fff;font-weight:600}.sub2 span{display:inline-flex;gap:5px;align-items:center}
+.cch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cc{background:var(--bg);border-radius:14px;padding:6px 10px;font-size:13px;display:inline-flex;gap:6px;align-items:center}.cc button{background:none;border:0;color:var(--r);font-size:17px;line-height:1;padding:0}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ck{display:flex;gap:10px;align-items:center;font-size:13px;margin:8px 0;color:var(--m)}.ck input{width:auto;margin:0;flex:none}
 .sw{position:relative;overflow:hidden;border-bottom:1px solid var(--b)}.sw:last-child{border:0}
 .sw .tx{position:relative;background:var(--c);border:0;transition:transform .2s;touch-action:pan-y}
@@ -75,20 +78,22 @@ nav:empty{display:none}
 .mt{display:flex;gap:10px;align-items:center}.mt input{width:130px}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="sb" style="position:fixed;left:0;bottom:0;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom)"></div><div id="ptr"></div><div id="md"></div>
 <script>
-const API='https://script.google.com/macros/s/AKfycbyrfWWFr-q-IEeKo-LKw7SPhAyZWQf-NSTDGUNxpmI6ijXHoaYI03Sc7bWFTLoeaH_AKA/exec';
-const P={"bell":"<path d='M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4'/>","barcode":"<path d='M4 5v14M8 5v14M11 5v14M15 5v14M20 5v14'/>","check":"<path d='M5 12l5 5 9-10'/>","refresh":"<path d='M20 11a8 8 0 10-2.3 6.3M20 4v7h-7'/>","trash": "<path d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/>","home": "<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/>", "chart": "<path d=\"M4 20V11M10 20V4M16 20v-6M2 20h20\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\"/>", "down": "<path d=\"M12 5v14M6 13l6 6 6-6\"/>", "up": "<path d=\"M12 19V5M6 11l6-6 6 6\"/>", "trend": "<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>", "note": "<path d=\"M5 3h14v18H5zM9 8h6M9 12h6M9 16h3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "leaf": "<path d=\"M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8\"/>", "alert": "<path d=\"M12 3l10 18H2zM12 10v5M12 18v.5\"/>", "moon": "<path d=\"M20 14A8 8 0 1110 4a7 7 0 0010 10z\"/>", "bolt": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>", "coin": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4\"/>"};
+const API='https://script.google.com/macros/s/AKfycbwT8seGD9toBKajWlW08cDL_wOjN5B1X69-HnNsPJtsmSH0peuf_reNka0b9oWDwWQS/exec';
+const P={"eye":"<path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>","eyeoff":"<path d='M3 3l18 18M10.6 5.1A9.7 9.7 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 4M6.5 6.6A17 17 0 002 12s4 7 10 7a9.6 9.6 0 004.2-1M9.9 9.9a3 3 0 004.2 4.2'/>","bell":"<path d='M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4'/>","barcode":"<path d='M4 5v14M8 5v14M11 5v14M15 5v14M20 5v14'/>","check":"<path d='M5 12l5 5 9-10'/>","refresh":"<path d='M20 11a8 8 0 10-2.3 6.3M20 4v7h-7'/>","trash": "<path d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/>","home": "<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/>", "chart": "<path d=\"M4 20V11M10 20V4M16 20v-6M2 20h20\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\"/>", "down": "<path d=\"M12 5v14M6 13l6 6 6-6\"/>", "up": "<path d=\"M12 19V5M6 11l6-6 6 6\"/>", "trend": "<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>", "note": "<path d=\"M5 3h14v18H5zM9 8h6M9 12h6M9 16h3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "leaf": "<path d=\"M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8\"/>", "alert": "<path d=\"M12 3l10 18H2zM12 10v5M12 18v.5\"/>", "moon": "<path d=\"M20 14A8 8 0 1110 4a7 7 0 0010 10z\"/>", "bolt": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>", "coin": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4\"/>"};
 const svg=(n,z=20)=>`<svg width=${z} height=${z} viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round style="vertical-align:middle">${P[n]}</svg>`;
 document.addEventListener('gesturestart',e=>e.preventDefault());
 const $=s=>document.querySelector(s);
 const esc2=v=>String(v==null?'':v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const fm=v=>'R$ '+(+v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fm=v=>S.hide?'R$ ****':'R$ '+(+v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const hoje=()=>new Date().toLocaleDateString('sv-SE');
-const CG=['Alimentação','Mercado','Combustível','Transporte','Moradia','Contas','Saúde','Lazer','Compras','Educação','Outros'],
-CL={gasto:CG,ganho:['Salário','Extra','Rendimentos'],invest:['Renda fixa','Ações','FIIs','Cripto','Outros']},
+const BASE={gasto:['Alimentação','Mercado','Combustível','Transporte','Moradia','Contas','Saúde','Lazer','Compras','Educação'],ganho:['Salário','Extra','Benefícios','Rendimentos'],invest:['Renda fixa','Ações','FIIs','Cripto','Outros']},
+CL={gasto:[],ganho:[],invest:[]},CG=CL.gasto,
 COR=['#14402f','#2f7a52','#5ea876','#a9c98b','#8fa89a','#c9d9b8','#6b8f71','#3d5a4a','#7fb069','#4f8a6b','#b7c9a8'],cor=c=>COR[Math.max(0,CG.indexOf(c))%COR.length];
+function rebuildCats(){['gasto','ganho','invest'].forEach(t=>{const cu=(S.c||[]).filter(x=>x.tipo==t).map(x=>x.nome).filter(n=>!BASE[t].includes(n));CL[t].length=0;CL[t].push(...BASE[t],...cu,...(t=='gasto'?['Outros']:[]))})}
 let aberto=null,swiped=false;
-let S={b:[],hp:'contas',slide:'',wb:'',ct:'',t:'',u:null,l:[],m:[],v:'home',w:'todos',mes:hoje().slice(0,7),d:0};
-try{S.t=localStorage.t||'';S.d=+localStorage.d||0}catch(e){}
+let S={c:[],hide:0,ctp:'gasto',b:[],hp:'contas',slide:'',wb:'',ct:'',t:'',u:null,l:[],m:[],v:'home',w:'todos',mes:hoje().slice(0,7),d:0};
+try{S.t=localStorage.t||'';S.d=+localStorage.d||0;S.hide=+localStorage.h||0}catch(e){}
+rebuildCats();
 const save=(k,v)=>{try{localStorage[k]=v}catch(e){}};
 async function api(a,p={}){try{const r=await fetch(API,{method:'POST',body:JSON.stringify({a,t:S.t,...p})});return await r.json()}catch(e){return{err:'rede'}}}
 const sum=(a,t)=>a.filter(x=>x.tipo==t).reduce((s,x)=>s+ +x.valor,0);
@@ -99,7 +104,7 @@ function login(msg=''){theme();document.documentElement.classList.add('lgn');$('
 <input id=e type=email placeholder="E-mail" autocomplete=username autocapitalize=off><input id=s type=password placeholder="Senha" autocomplete=current-password onkeydown="if(event.key=='Enter')entrar()">
 <div class=er>${msg}</div><button class=bt id=bl onclick=entrar()>Entrar →</button></div></div>`;$('#md').innerHTML=''}
 async function entrar(){const b=$('#bl');b.textContent='Entrando...';const r=await api('login',{email:$('#e').value,senha:$('#s').value});if(r.err)return login({email:'E-mail não cadastrado',senha:'Senha incorreta',auth:'E-mail ou senha inválidos',bloqueado:'Muitas tentativas. Aguarde 15 minutos.',config:'Servidor sem SALT configurado (veja o Code.gs)',rede:'Sem conexão com o servidor (confira a implantação do Apps Script)'}[r.err]||'Erro: '+r.err);S.t=r.t;save('t',r.t);document.activeElement&&document.activeElement.blur();fixaTela();load()}
-async function load(){const r=await api('lista');if(r.err)return login();S.u=r.u;S.l=r.l.sort((a,b)=>a.data<b.data?1:-1);S.m=r.m;S.b=r.b||[];go();fixaTela()}
+async function load(){const r=await api('lista');if(r.err)return login();S.u=r.u;S.l=r.l.sort((a,b)=>a.data<b.data?1:-1);S.m=r.m;S.b=r.b||[];S.c=r.c||[];rebuildCats();go();fixaTela()}
 function sair(){S.t='';save('t','');login()}
 
 function lembretes(){const mine=items(S.mes,S.u.nome),a=[],mm=hoje().slice(0,7);
@@ -120,6 +125,9 @@ const lista=(a,sw=1)=>a.length?a.map(x=>{const n=x.tipo!='ganho',ic=svg({gasto:'
 return `<div class=sw><button class=trash onclick="del('${x.id}')" aria-label=Excluir>${svg('trash',20)}</button><div class=tx onclick="ed('${x.id}')"><div class=ic>${ic}</div><div><b>${esc2(x.descricao)}</b><small>${x.categoria} · ${x.usuario}${x.origem&&x.origem!='app'?' · '+svg('bolt',11)+' auto':''}</small></div><div style="text-align:right"><b class="${n?'neg':'pos'}">${n?'-':'+'} ${fm(x.valor)}</b><small>${String(x.data).slice(8,10)}/${String(x.data).slice(5,7)}</small></div></div></div>`}).join(''):'<p class=pad><small>Nenhum lançamento neste período.</small></p>';
 
 // ---------- BOLETOS / CONTAS A PAGAR ----------
+const olho=()=>`<button class=eye onclick="olhar()" aria-label="Mostrar ou esconder valores">${svg(S.hide?'eyeoff':'eye',22)}</button>`;
+function olhar(){S.hide=S.hide?0:1;save('h',S.hide);go()}
+const acum=()=>S.l.filter(x=>String(x.data).slice(0,7)<S.mes&&(S.w=='todos'||x.usuario==S.w)).reduce((s,x)=>s+(x.tipo=='ganho'?1:-1)*+x.valor,0);
 const dias=v=>Math.round((Date.parse(v+'T00:00:00')-Date.parse(hoje()+'T00:00:00'))/864e5);
 const fdm=v=>String(v||'').slice(8,10)+'/'+String(v||'').slice(5,7);
 const sv2=a=>a.reduce((s,x)=>s+ +x.valor,0);
@@ -138,13 +146,13 @@ ${urg.length?`<div class=al>${svg('bell')}<span>${urg.length} boleto${urg.length
 <div class=sec><b>Em aberto</b><button class=ch onclick="addB()">+ Boleto</button></div><div class=card>${blista(ab)}</div>
 ${pg.length?`<div class=sec><b>Pagos recentemente</b></div><div class=card>${blista(pg)}</div>`:''}`}
 function setHp(p){if(S.hp==p)return;S.slide=p=='boletos'?'sl-l':'sl-r';S.hp=p;go();$('#app').scrollTop=0}
-function contasPane(){const it=items(),g=sum(it,'ganho'),d=sum(it,'gasto'),i=sum(it,'invest'),ab=abertos(S.u.nome);
+function contasPane(){const it=items(),g=sum(it,'ganho'),d=sum(it,'gasto'),i=sum(it,'invest'),ab=abertos(S.u.nome),ant=acum();
 return `${filtros()}
-<div class=bal><small>Saldo do mês</small><h1>${fm(g-d-i)}</h1><div class=row3><span>${svg('up',14)} ${fm(g)}<i>Ganhos</i></span><span>${svg('down',14)} ${fm(d)}<i>Gastos</i></span><span>${svg('trend',14)} ${fm(i)}<i>Investido</i></span></div></div>
+<div class=bal><small>Saldo total</small><h1>${fm(ant+g-d-i)}</h1><div class=sub2><span>${svg('clock',13)} Sobra anterior <b>${fm(ant)}</b></span><span>Neste mês <b>${fm(g-d-i)}</b></span></div><div class=row3><span>${svg('up',14)} ${fm(g)}<i>Ganhos</i></span><span>${svg('down',14)} ${fm(d)}<i>Gastos</i></span><span>${svg('trend',14)} ${fm(i)}<i>Investido</i></span></div></div>
 ${ab.length?`<div class=al onclick="setHp('boletos')" style="cursor:pointer">${svg('barcode')}<span>Boletos em aberto: <b>${fm(sv2(ab))}</b> · ${ab.length}</span></div>`:''}
 ${lembretes()}<div class=sec><b>Transações recentes</b></div><div class=card>${lista(it.slice(0,15))}</div>`}
 function home(){const n=abertos(S.u.nome).length,sl=S.slide;S.slide='';
-return `<div class=hd><div><b style="font-size:18px">Olá, ${S.u.nome}</b><small>Vamos construir um futuro melhor</small></div></div>
+return `<div class=hd><div><b style="font-size:18px">Olá, ${S.u.nome}</b><small>Vamos construir um futuro melhor</small></div>${olho()}</div>
 <div class=seg2><button class="${S.hp=='contas'?'on':''}" onclick="setHp('contas')">Contas</button><button class="${S.hp=='boletos'?'on':''}" onclick="setHp('boletos')">Boletos${n?' ('+n+')':''}</button></div>
 <div class="${sl}">${S.hp=='boletos'?bolPane():contasPane()}</div>`}
 function addB(){$('#md').innerHTML=`<div class=sh><b>Novo boleto</b><input id=bb placeholder="Beneficiário (ex.: Claro)"><input id=bv type=number step=0.01 inputmode=decimal placeholder="Valor R$"><small>Vencimento</small><input id=bd type=date value="${hoje()}"><button class=bt onclick="svB()">Salvar boleto</button><button class=ln onclick="fechaM()">Cancelar</button></div>`}
@@ -170,7 +178,7 @@ const ms=[...Array(6)].map((_,k)=>{const d=new Date();d.setDate(1);d.setMonth(d.
 dt=ms.map(m=>[m,sum(items(m),'ganho'),sum(items(m),'gasto')]),mx=Math.max(1,...dt.map(x=>Math.max(x[1],x[2])));
 const lim=S.m.filter(x=>CG.includes(x.categoria)).reduce((s,x)=>s+ +x.valor,0),mine=sum(items(S.mes,S.u.nome),'gasto');
 const msg=lim?(mine<=lim?svg('leaf')+`<span>Você está ${Math.round((1-mine/lim)*100)}% abaixo do orçamento. Ótimo!</span>`:svg('alert')+`<span>Você passou ${fm(mine-lim)} do orçamento.</span>`):svg('target')+'<span>Defina limites em Metas para acompanhar seu orçamento.</span>';
-return `<div class=hd><b style="font-size:20px">Analytics</b></div>${filtros()}
+return `<div class=hd><b style="font-size:20px">Analytics</b>${olho()}</div>${filtros()}
 <div class=card style="padding:16px"><b>Seus gastos</b><div style="position:relative;max-width:230px;margin:10px auto"><svg viewBox="0 0 100 100">${arcs||'<circle r=40 cx=50 cy=50 fill=none stroke="var(--b)" stroke-width=14 />'}</svg>
 <div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center"><b style="font-size:18px">${fm(tot)}</b><small>Total gasto</small></div></div>
 <div class=lgd>${by.map(([c,v])=>`<span><i class=dot style="background:${cor(c)}"></i>${c}<b>${Math.round(v/tot*100)}%</b></span>`).join('')}</div></div>
@@ -192,7 +200,7 @@ async function svMetas(){const m=[...document.querySelectorAll('[data-k]')].filt
 function perfil(){setTimeout(()=>{ancora();const e=$('#dg');if(e)e.textContent='diag: '+(window.__d||[]).join(' / ')},200);return `<div class=hd><b style="font-size:20px">Perfil</b></div><div class=card style="padding:16px;text-align:center"><div class=ic style="margin:0 auto 8px;width:64px;height:64px;font-size:26px">${S.u.nome[0]}</div><b>${S.u.nome}</b><small>${S.u.email}</small></div>
 <div class=card style="padding:16px"><div class=mt><b style="flex:1">${svg('moon',18)} Modo escuro</b><button class="ch ${S.d?'on':''}" onclick="S.d=S.d?0:1;save('d',S.d);theme();go()">${S.d?'Ligado':'Desligado'}</button></div></div>
 <div class=card style="padding:16px"><b>Alterar senha</b><input id=pa type=password placeholder="Senha atual"><input id=pn type=password placeholder="Nova senha (mín. 6)"><small id=pm></small><button class=bt onclick=senha()>Atualizar senha</button></div>
-<button class=ln onclick=sair()>Sair da conta</button><small style="text-align:center">Versão 9</small><small id=dg style="text-align:center;font-size:10px;opacity:.7"></small>`}
+${catCard()}<button class=ln onclick=sair()>Sair da conta</button><small style="text-align:center">Versão 10</small><small id=dg style="text-align:center;font-size:10px;opacity:.7"></small>`}
 async function senha(){const n=$('#pn').value;if(n.length<6)return $('#pm').textContent='A nova senha precisa ter 6+ caracteres';const r=await api('senha',{atual:$('#pa').value,nova:n});$('#pm').textContent=r.err||'Senha alterada com sucesso'}
 
 const MEIOS={gasto:['Crédito','Débito','Pix','Dinheiro','Boleto','Outro'],ganho:['Pix','Transferência','Dinheiro','Outro'],invest:['Transferência','Pix','Outro']};
@@ -200,12 +208,25 @@ const contas=()=>[...new Set([...S.l.map(x=>x.conta).filter(Boolean),'Nubank','C
 const esc=v=>String(v||'').replace(/"/g,'&quot;');
 const campos=(tp,x={},vazio)=>{const ms=!x.meio||MEIOS[tp].includes(x.meio)?MEIOS[tp]:[x.meio,...MEIOS[tp]];
 return `<div class=r2><select id=mi>${vazio?'<option value="">Forma —</option>':''}${ms.map(m=>`<option ${m==x.meio?'selected':''}>${m}</option>`).join('')}</select><input id=ct list=cl placeholder="Conta / cartão" value="${esc(x.conta)}"></div><datalist id=cl>${contas().map(c=>`<option>${c}</option>`).join('')}</datalist>`};
+function catSel(id,tp,cur){const l=!cur||CL[tp].includes(cur)?CL[tp]:[cur,...CL[tp]];
+return `<select id=${id} onchange="if(this.value=='__novo')novaCat(this,'${tp}')">${l.map(c=>`<option ${c==cur?'selected':''}>${esc2(c)}</option>`).join('')}<option value="__novo">+ Nova categoria…</option></select>`}
+async function criarCat(tp,n){n=(n||'').trim().slice(0,30);if(!n)return null;const ja=CL[tp].find(c=>c.toLowerCase()==n.toLowerCase());if(ja)return ja;
+const r=await api('addcat',{tipo:tp,nome:n});if(r.err){alert('Não foi possível criar a categoria.');return null}S.c.push({tipo:tp,nome:n});rebuildCats();return n}
+async function novaCat(sel,tp){const n=await criarCat(tp,prompt('Nome da nova categoria:'));if(!n){sel.selectedIndex=0;return}
+if(![...sel.options].some(o=>o.value==n))sel.add(new Option(n,n),sel.options.length-1);sel.value=n}
+async function addCat(){const n=await criarCat(S.ctp,$('#nc').value);if(n)go()}
+async function delCat(tp,nome){nome=decodeURIComponent(nome);if(!confirm('Remover a categoria "'+nome+'"? Os lançamentos que já usam esse nome continuam como estão.'))return;
+await api('delcat',{tipo:tp,nome});S.c=S.c.filter(x=>!(x.tipo==tp&&x.nome==nome));rebuildCats();go()}
+function catCard(){const tp=S.ctp,cus=S.c.filter(x=>x.tipo==tp).map(x=>x.nome);
+return `<div class=card style="padding:16px"><b>Categorias</b><small>Toque em × para remover as que você criou.</small><div class=seg style="margin:8px 0">${[['gasto','Gasto'],['ganho','Ganho'],['invest','Invest.']].map(([k,n])=>`<button class="${k==tp?'on':''}" onclick="S.ctp='${k}';go()">${n}</button>`).join('')}</div>
+<div class=cch>${CL[tp].map(c=>`<span class=cc>${esc2(c)}${cus.includes(c)?`<button onclick="delCat('${tp}','${encodeURIComponent(c)}')" aria-label=Remover>×</button>`:''}</span>`).join('')}</div>
+<div class=r2 style="grid-template-columns:1fr auto"><input id=nc placeholder="Nova categoria"><button class=ch style="margin:6px 0" onclick="addCat()">Adicionar</button></div></div>`}
 function addM(tp='gasto'){$('#md').innerHTML=`<div class=sh><div class=seg>${[['gasto','Gasto'],['ganho','Ganho'],['invest','Investimento']].map(([k,n])=>`<button class="${k==tp?'on':''}" onclick="addM('${k}')">${n}</button>`).join('')}</div>
-<input id=v type=number step=0.01 inputmode=decimal placeholder="Valor R$"><select id=c>${CL[tp].map(c=>`<option>${c}</option>`).join('')}</select>${campos(tp)}<input id=ds placeholder="Descrição"><input id=dt type=date value="${hoje()}">
+<input id=v type=number step=0.01 inputmode=decimal placeholder="Valor R$">${catSel('c',tp)}${campos(tp)}<input id=ds placeholder="Descrição"><input id=dt type=date value="${hoje()}">
 <button class=bt onclick="sv('${tp}')">Salvar</button><button class=ln onclick="fechaM()">Cancelar</button></div>`}
 async function sv(tp){const v=+$('#v').value;if(!v)return;await api('add',{x:{tipo:tp,valor:v,categoria:$('#c').value,descricao:$('#ds').value||$('#c').value,data:$('#dt').value,conta:$('#ct').value.trim(),meio:$('#mi').value}});fechaM();load()}
 function ed(id){if(swiped){swiped=false;return}if(aberto){fecha();return}const x=S.l.find(l=>l.id==id);if(!x)return;const cs=CL[x.tipo].includes(x.categoria)?CL[x.tipo]:[x.categoria,...CL[x.tipo]];
-$('#md').innerHTML=`<div class=sh><b>Editar lançamento</b><small>${x.usuario} · ${String(x.data).slice(8,10)}/${String(x.data).slice(5,7)}</small><select id=ec>${cs.map(c=>`<option ${c==x.categoria?'selected':''}>${c}</option>`).join('')}</select>${campos(x.tipo,x,1)}<input id=edd value="${esc(x.descricao)}"><input id=ev type=number step=0.01 inputmode=decimal value="${x.valor}">
+$('#md').innerHTML=`<div class=sh><b>Editar lançamento</b><small>${x.usuario} · ${String(x.data).slice(8,10)}/${String(x.data).slice(5,7)}</small>${catSel('ec',x.tipo,x.categoria)}${campos(x.tipo,x,1)}<input id=edd value="${esc(x.descricao)}"><input id=ev type=number step=0.01 inputmode=decimal value="${x.valor}">
 <label class=ck><input type=checkbox id=lb checked><span>Lembrar este estabelecimento: as próximas compras (e as anteriores) já vêm com esta categoria e nome.</span></label>
 <button class=bt onclick="svEd('${id}')">Salvar alterações</button><button class=ln onclick="fechaM()">Cancelar</button></div>`}
 async function svEd(id){const v=+$('#ev').value;if(!v)return;await api('edit',{id,x:{categoria:$('#ec').value,descricao:$('#edd').value,valor:v,conta:$('#ct').value.trim(),meio:$('#mi').value,lembrar:$('#lb').checked}});fechaM();load()}
